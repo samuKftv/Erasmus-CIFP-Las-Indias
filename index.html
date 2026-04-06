@@ -1,239 +1,489 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CIFP Las Indias - App</title>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --azul-corp: #0d3b6e;
-      --azul-soft: #eef4fa;
-      --verde-corp: #0a7c5c;
-      --naranja-corp: #c85a00;
-      --morado-corp: #6d28d9;
-      --bg: #fdfdfd;
-      --white: #ffffff;
-      --text-main: #1a1a2e;
-      --text-muted: #64748b;
-      --radius-md: 18px;
-      --shadow: 0 10px 30px rgba(13, 59, 110, 0.08);
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIFP Las Indias</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Nunito:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --azul-corp: #0d3b6e;
+            --azul-dark: #05213d;
+            --azul-soft: #eef4fa;
+            --verde-corp: #0a7c5c;
+            --naranja-corp: #c85a00;
+            --morado-corp: #6d28d9;
+            --bg: #fdfdfd;
+            --white: #ffffff;
+            --text-main: #1a1a2e;
+            --text-muted: #64748b;
+            --radius-lg: 28px;
+            --radius-md: 18px;
+            --shadow: 0 10px 30px rgba(13, 59, 110, 0.08);
+        }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body { font-family: 'Nunito', sans-serif; background-color: var(--bg); color: var(--text-main); overflow-x: hidden; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-    /* --- SELECTOR DE IDIOMA --- */
-    .lang-selector {
-      position: absolute; top: 15px; right: 15px; z-index: 50;
-      display: flex; gap: 10px; background: rgba(255, 255, 255, 0.9);
-      padding: 8px 12px; border-radius: 20px; backdrop-filter: blur(5px);
-      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    }
-    .lang-selector img { width: 22px; height: auto; cursor: pointer; transition: transform 0.2s; border-radius: 2px; }
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
 
-    /* --- HEADER --- */
-    .home-header { height: 130px; background: url('https://www3.gobiernodecanarias.org/medusa/edublog/cifplasindias/wp-content/uploads/sites/73/2021/07/cropped-portada_facebook-2-1.jpg') center/cover; border-radius: 0 0 35px 35px; position: relative; }
+        /* --- SELECTOR DE IDIOMA --- */
+        .lang-selector {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 50;
+            display: flex;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 8px 12px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
 
-    /* --- MENÚS --- */
-    .menu { padding: 25px 20px; display: grid; gap: 15px; max-width: 500px; margin: 0 auto; }
-    .menu-btn {
-      background: var(--white); border-radius: var(--radius-md); padding: 20px;
-      display: flex; align-items: center; gap: 15px; cursor: pointer;
-      transition: all 0.3s ease; box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.03);
-    }
-    .menu-btn:active { transform: scale(0.96); background: var(--azul-soft); }
-    
-    /* Contenedor del icono (el círculo) */
-    .icon-circle { 
-      width: 50px; height: 50px; 
-      border-radius: 14px; 
-      display: flex; align-items: center; justify-content: center; 
-      background: var(--azul-soft); 
-      overflow: hidden; 
-    }
+        .lang-selector img {
+            width: 24px;
+            height: auto;
+            cursor: pointer;
+            transition: transform 0.2s;
+            border-radius: 2px;
+        }
 
-    /* Ajuste para que cualquier imagen sea un icono perfecto */
-    .icon-circle img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover; /* Ajusta la imagen sin deformarla */
-      display: block;
-    }
+        /* --- HEADER PRINCIPAL --- */
+        .home-header {
+            height: 25vw;
+            min-height: 90px;
+            max-height: 150px;
+            background: url('https://www3.gobiernodecanarias.org/medusa/edublog/cifplasindias/wp-content/uploads/sites/73/2021/07/cropped-portada_facebook-2-1.jpg') center center / cover no-repeat;
+            border-radius: 0 0 40px 40px;
+            position: relative;
+        }
 
-    .btn-text strong { display: block; font-family: 'Syne', sans-serif; font-size: 17px; color: var(--azul-corp); }
-    .btn-text span { font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; }
+        @media (max-width: 480px) {
+            .home-header {
+                height: 50vw;
+                border-radius: 0 0 30px 30px;
+            }
+        }
 
-    /* --- SCREENS --- */
-    .screen { position: fixed; inset: 0; background: var(--bg); z-index: 100; transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1); overflow-y: auto; }
-    .screen.active { transform: translateX(0); }
-    .screen-header { padding: 20px; display: flex; align-items: center; justify-content: space-between; background: var(--white); position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
-    .close-trigger { font-family: 'Syne'; color: var(--azul-corp); font-weight: 800; font-size: 12px; background: var(--azul-soft); padding: 8px 15px; border-radius: 20px; cursor: pointer; }
+        /* --- MENU --- */
+        .menu {
+            padding: 30px 20px 20px;
+            display: grid;
+            gap: 18px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
 
-    /* --- SUB-CONTENIDOS --- */
-    .sub-content { display: none; padding-top: 10px; }
-    .sub-content.active { display: block; animation: fadeIn 0.4s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    .back-nav { margin: 10px 20px 15px; display: inline-flex; align-items: center; color: var(--text-muted); font-weight: 700; font-size: 13px; cursor: pointer; gap: 5px; }
+        .menu-btn {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(13, 59, 110, 0.05);
+        }
 
-    /* --- INFO CARDS --- */
-    .info-card { background: white; padding: 20px; border-radius: var(--radius-md); margin: 0 20px 15px; border-left: 6px solid var(--azul-corp); box-shadow: var(--shadow); }
-    .info-card strong { font-family: 'Syne'; font-size: 17px; display: block; margin-bottom: 5px; }
-    .info-card p { font-size: 14px; color: var(--text-muted); line-height: 1.5; }
-    .ciclos-list { list-style: none; margin-top: 10px; }
-    .ciclos-list li { font-size: 14px; margin-bottom: 6px; padding-left: 15px; position: relative; }
-    .ciclos-list li::before { content: "•"; position: absolute; left: 0; color: var(--azul-corp); font-weight: bold; }
+        .menu-btn:active {
+            transform: scale(0.95);
+        }
 
-    .social-footer { display: flex; justify-content: center; gap: 20px; padding: 30px 0; }
-    .social-circle { width: 55px; height: 55px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow); }
-  </style>
+        .icon-circle {
+            width: 55px;
+            height: 55px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            background: var(--azul-soft);
+            color: var(--azul-corp);
+        }
+
+        .icon-circle img {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+        }
+
+        .btn-text strong {
+            display: block;
+            font-family: 'Syne', sans-serif;
+            font-size: 20px;
+            color: var(--azul-corp);
+        }
+
+        .btn-text span {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        /* --- BOTONES SOCIALES PEQUEÑOS Y CENTRADOS --- */
+        .social-footer {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding-bottom: 40px;
+        }
+
+        .social-circle {
+            width: 60px;
+            height: 60px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(13, 59, 110, 0.05);
+            transition: transform 0.3s;
+            text-decoration: none;
+            font-size: 20px;
+        }
+
+        .social-circle:active {
+            transform: scale(0.85);
+        }
+
+        /* --- PANTALLAS --- */
+        .screen {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 100;
+            transform: translateY(100%);
+            transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+            overflow-y: auto;
+        }
+
+        .screen.active {
+            transform: translateY(0);
+        }
+
+        .screen-header {
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .close-trigger {
+            font-family: 'Syne', sans-serif;
+            color: var(--azul-corp);
+            font-weight: 800;
+            cursor: pointer;
+            font-size: 14px;
+            background: var(--azul-soft);
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+
+        /* --- LISTAS Y MAPA --- */
+        .ciclos-list {
+            list-style: none;
+            margin-top: 12px;
+        }
+
+        .ciclos-list li {
+            font-size: 14px;
+            margin-bottom: 8px;
+            padding-left: 15px;
+            position: relative;
+            color: var(--text-main);
+            line-height: 1.4;
+        }
+
+        .ciclos-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .map-card {
+            margin: 20px;
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background: var(--azul-corp);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            aspect-ratio: 16 / 10;
+            height: auto;
+        }
+
+        .map-visual {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www3.gobiernodecanarias.org/medusa/mediateca/cifplasindias/wp-content/uploads/sites/30/2026/04/8dc82d4c-4ad7-4f90-aeee-6e2253735a6e_gemini_generated_image_jgf4d4jgf4d4jgf4.jpg') center center / cover no-repeat;
+            filter: grayscale(1) contrast(1.2) brightness(0.7);
+            opacity: 0.6;
+        }
+
+        .pin-marker {
+            position: absolute;
+            top: 85%;
+            left: 9%;
+            transform: translate(-50%, -50%);
+            background: var(--naranja-corp);
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 15px var(--naranja-corp);
+            animation: pulse 2s infinite;
+            z-index: 5;
+        }
+
+        .map-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(13, 59, 110, 0.9) 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 25px;
+            color: white;
+            z-index: 2;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                box-shadow: 0 0 0 0 rgba(200, 90, 0, 0.7);
+            }
+
+            70% {
+                transform: translate(-50%, -50%) scale(1.1);
+                box-shadow: 0 0 0 15px rgba(200, 90, 0, 0);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                box-shadow: 0 0 0 0 rgba(200, 90, 0, 0);
+            }
+        }
+
+        .info-card {
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius-md);
+            margin: 0 20px 15px;
+            border-left: 6px solid var(--azul-corp);
+            box-shadow: var(--shadow);
+        }
+    </style>
 </head>
+
 <body>
 
-  <div class="lang-selector">
-    <img src="https://flagcdn.com/w40/es.png" onclick="changeLanguage('es')" alt="ES">
-    <img src="https://flagcdn.com/w40/gb.png" onclick="changeLanguage('en')" alt="EN">
-    <img src="https://flagcdn.com/w40/it.png" onclick="changeLanguage('it')" alt="IT">
-  </div>
-
-  <div id="home">
-    <header class="home-header"></header>
-    <nav class="menu">
-      
-      <div class="menu-btn" onclick="openScreen('centro')">
-        <div class="icon-circle">
-          <img src="https://tse1.mm.bing.net/th/id/OIP.xkYQaqQtvSdqXdjDbEunagHaHA?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Icono Centro">
-        </div>
-        <div class="btn-text">
-          <span data-key="m-centro-sub">Conoce</span>
-          <strong data-key="m-centro-tit">CIFP Las Indias</strong>
-        </div>
-      </div>
-
-      <div class="menu-btn" onclick="openScreen('erasmus')">
-        <div class="icon-circle" style="background:#f5f3ff;">
-          <img src="https://www.guillemcata.cat/wp-content/uploads/2019/06/EU-flag-Erasmus-logo.jpg">
-        </div>
-        <div class="btn-text">
-          <span data-key="m-erasmus-sub">Información del programa</span>
-          <strong data-key="m-erasmus-tit">Erasmus+</strong>
-        </div>
-      </div>
-
-      <div class="menu-btn" onclick="openScreen('empresa')">
-        <div class="icon-circle" style="background:#ecfdf5;">
-          <img src="https://static.vecteezy.com/system/resources/previews/026/614/078/non_2x/student-icon-or-logo-isolated-sign-symbol-suitable-for-display-website-logo-and-designer-high-quality-black-style-icon-icon-design-free-vector.jpg" alt="Icono Empresa">
-        </div>
-        <div class="btn-text">
-          <span data-key="m-empresa-sub">¿Alumnado en prácticas?</span>
-          <strong data-key="m-empresa-tit">Solicítalo</strong>
-        </div>
-      </div>
-
-    </nav>
-
-    <div class="social-footer">
-      <a href="https://www.instagram.com/cifplasindias/" target="_blank" class="social-circle"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" width="30"></a>
-      <a href="https://www3.gobiernodecanarias.org/medusa/edublog/cifplasindias/" target="_blank" class="social-circle"><img src="https://images.vexels.com/media/users/3/205387/isolated/preview/9e5a4a16e78a187fc3e47fc6e2c5f03a-internet-website-icon-stroke.png" width="30"></a>
-    </div>
-  </div>
-
-  <div id="screen-centro" class="screen">
-    <div class="screen-header">
-      <h2 style="font-family:'Syne'; color:var(--azul-corp)" data-key="m-centro-tit">El Centro</h2>
-      <div class="close-trigger" onclick="closeScreen('centro')" data-key="btn-cerrar">CERRAR</div>
+    <div class="lang-selector">
+        <img src="https://flagcdn.com/w40/es.png" onclick="changeLanguage('es')" alt="ES">
+        <img src="https://flagcdn.com/w40/gb.png" onclick="changeLanguage('en')" alt="EN">
+        <img src="https://flagcdn.com/w40/it.png" onclick="changeLanguage('it')" alt="IT">
     </div>
 
-    <div id="centro-menu" class="menu">
-      <div class="menu-btn" onclick="showSub('familias')">
-        <div class="icon-circle">🎓</div>
-        <div class="btn-text"><span data-key="c-sub-1">Oferta</span><strong data-key="c-tit-1">Familias Profesionales</strong></div>
-      </div>
-      <div class="menu-btn" onclick="showSub('innovacion')">
-        <div class="icon-circle" style="color:var(--naranja-corp); background:#fff7ed;">💡</div>
-        <div class="btn-text"><span data-key="c-sub-2">Proyectos</span><strong data-key="c-tit-2">Innovación</strong></div>
-      </div>
-      <div class="menu-btn" onclick="showSub('movilidad-info')">
-        <div class="icon-circle" style="color:var(--verde-corp); background:#ecfdf5;">🚲</div>
-        <div class="btn-text"><span data-key="c-sub-3">Entorno</span><strong data-key="c-tit-3">Movilidad</strong></div>
-      </div>
+    <div id="home">
+        <header class="home-header"></header>
+
+        <nav class="menu">
+            <div class="menu-btn" onclick="openScreen('centro')">
+                <div class="icon-circle">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.xkYQaqQtvSdqXdjDbEunagHaHA?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Icono Centro">
+                </div>
+                <div class="btn-text">
+                    <span data-key="m-centro-sub">Conoce</span>
+                    <strong data-key="m-centro-tit">CIFP Las Indias</strong>
+                </div>
+            </div>
+            <div class="menu-btn" onclick="openScreen('erasmus')">
+                <div class="icon-circle" style="background:#f5f3ff;">
+                    <img src="https://www.guillemcata.cat/wp-content/uploads/2019/06/EU-flag-Erasmus-logo.jpg">
+                </div>
+                <div class="btn-text">
+                    <span data-key="m-erasmus-sub">Información del programa</span>
+                    <strong data-key="m-erasmus-tit">Erasmus+</strong>
+                </div>
+            </div>
+            <div class="menu-btn" onclick="openScreen('empresa')">
+                <div class="icon-circle" style="background:#ecfdf5;">
+                    <img src="https://static.vecteezy.com/system/resources/previews/026/614/078/non_2x/student-icon-or-logo-isolated-sign-symbol-suitable-for-display-website-logo-and-designer-high-quality-black-style-icon-icon-design-free-vector.jpg" alt="Icono Empresa">
+                </div>
+                <div class="btn-text">
+                    <span data-key="m-empresa-sub">¿Alumnado en prácticas?</span>
+                    <strong data-key="m-empresa-tit">Solicítalo</strong>
+                </div>
+            </div>
+        </nav>
+
+        <div class="social-footer">
+            <a href="https://www.instagram.com/cifplasindias/" target="_blank" class="social-circle" title="Instagram">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" width="40"
+                    alt="IG">
+            </a>
+            <a href="https://www3.gobiernodecanarias.org/medusa/edublog/cifplasindias/" target="_blank"
+                class="social-circle" title="Web">
+                <img src="https://images.vexels.com/media/users/3/205387/isolated/preview/9e5a4a16e78a187fc3e47fc6e2c5f03a-internet-website-icon-stroke.png"
+                    width="40" alt="Web">
+            </a>
+        </div>
     </div>
 
-    <div id="sub-familias" class="sub-content">
-      <div class="back-nav" onclick="hideSub()" data-key="btn-volver">← VOLVER</div>
-      <div class="info-card"><strong style="color:var(--azul-corp)" data-key="c-imagen">Imagen Personal</strong>
-        <ul class="ciclos-list"><li data-key="c-imagen-1">Estética y Belleza</li><li data-key="c-imagen-3">Asesoría de Imagen</li></ul>
-      </div>
+    <div id="screen-centro" class="screen">
+        <div class="screen-header">
+            <h2 style="font-family:'Syne'; color:var(--azul-corp)" data-key="tit-oferta">Oferta Educativa</h2>
+            <div class="close-trigger" onclick="back()" data-key="btn-cerrar">CERRAR</div>
+        </div>
+        <div style="padding-top: 20px;">
+            <div class="info-card"><strong style="color:var(--azul-corp); font-size:18px; font-family: 'Syne';"
+                    data-key="c-imagen">Imagen Personal</strong>
+                <ul class="ciclos-list">
+                    <li data-key="c-imagen-1">Técnico en Estética y Belleza</li>
+                    <li data-key="c-imagen-2">Técnico en Peluquería y Cosmética Capilar</li>
+                    <li data-key="c-imagen-3">Técnico Superior en Asesoría de Imagen Personal y Corporativa</li>
+                    <li data-key="c-imagen-4">Técnico Superior en Estética Integral y Bienestar</li>
+                    <li data-key="c-imagen-5">Técnico Superior en Estilismo y Dirección de Peluquería</li>
+                    <li data-key="c-imagen-6">Técnico Superior en Caracterización de Personajes</li>
+                </ul>
+            </div>
+            <div class="info-card" style="border-left-color: var(--naranja-corp);"><strong
+                    style="color:var(--naranja-corp); font-size:18px; font-family: 'Syne';" data-key="c-textil">Textil,
+                    Confección y Piel</strong>
+                <ul class="ciclos-list">
+                    <li data-key="c-textil-1">Técnico en Confección y Moda</li>
+                    <li data-key="c-textil-2">Técnico Superior en Patronaje y Moda</li>
+                    <li data-key="c-textil-3">Técnico Superior en Vestuario a Medida y de Espectáculos</li>
+                </ul>
+            </div>
+            <div class="info-card" style="border-left-color: var(--morado-corp);"><strong
+                    style="color:var(--morado-corp); font-size:18px; font-family: 'Syne';" data-key="c-movi">Movilidad
+                    Segura y Sostenible</strong>
+                <ul class="ciclos-list">
+                    <li data-key="c-movi-1">Técnico Superior en Formación para la Movilidad Segura y Sostenible</li>
+                </ul>
+            </div>
+            <div style="margin-top: 35px;">
+                <h3 style="font-family:'Syne'; margin-left:25px; color:var(--azul-corp); margin-bottom: 5px;"
+                    data-key="tit-donde">Dónde estamos</h3>
+                <div class="map-card">
+                    <div class="map-visual"></div>
+                    <div class="pin-marker"></div>
+                    <div class="map-overlay">
+                        <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.8;"
+                            data-key="map-loc">Santa Cruz de Tenerife</span>
+                        <strong style="font-family:'Syne'; font-size: 22px; margin: 5px 0;">C/Eladio Roca Salazar,
+                            8</strong>
+                        <p style="font-size: 13px; opacity: 0.9;" data-key="map-islas">38008 Tenerife, Islas Canarias
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <div id="sub-innovacion" class="sub-content">
-      <div class="back-nav" onclick="hideSub()" data-key="btn-volver">← VOLVER</div>
-      <div class="info-card" style="border-left-color:var(--naranja-corp)">
-        <strong style="color:var(--naranja-corp)">Indias Lab</strong>
-        <p data-key="inno-1">Espacio de fabricación digital aplicado a la moda y estética.</p>
-      </div>
+    <div id="screen-erasmus" class="screen">
+        <div class="screen-header">
+            <h2 style="font-family:'Syne'; color:var(--morado-corp)">Erasmus+</h2>
+            <div class="close-trigger" onclick="back()" data-key="btn-volver">VOLVER</div>
+        </div>
+        <div style="padding: 25px;">
+            <div class="info-card" style="border-left-color: var(--morado-corp);"><strong
+                    style="font-family:'Syne'; color: var(--morado-corp);"
+                    data-key="e-tit">Internacionalización</strong>
+                <p style="margin-top:10px; font-size: 14px; color: var(--text-muted);" data-key="e-desc">Participamos
+                    activamente en proyectos de movilidad europea para que nuestro alumnado realice sus prácticas en el
+                    extranjero.</p>
+            </div>
+        </div>
     </div>
 
-    <div id="sub-movilidad-info" class="sub-content">
-      <div class="back-nav" onclick="hideSub()" data-key="btn-volver">← VOLVER</div>
-      <div class="info-card" style="border-left-color:var(--verde-corp)">
-        <strong style="color:var(--verde-corp)" data-key="mov-t-1">Transporte</strong>
-        <p data-key="mov-d-1">Líneas 906, 908 y 911 (Parada Las Indias).</p>
-      </div>
-      <div class="info-card" style="border-left-color:var(--verde-corp)">
-        <strong style="color:var(--verde-corp)" data-key="mov-t-2">Sostenibilidad</strong>
-        <p data-key="mov-d-2">Parking para bicis y patinetes eléctricos disponible.</p>
-      </div>
+    <div id="screen-empresa" class="screen">
+        <div class="screen-header">
+            <h2 style="font-family:'Syne'; color:var(--verde-corp)" data-key="m-empresa-tit">Empresas</h2>
+            <div class="close-trigger" onclick="back()" data-key="btn-volver">VOLVER</div>
+        </div>
+        <div style="padding: 25px;">
+            <div class="info-card" style="border-left-color: var(--verde-corp);"><strong
+                    style="font-family:'Syne'; color: var(--verde-corp);" data-key="emp-tit">Colabora con
+                    nosotros</strong>
+                <p style="margin-top:10px; font-size: 14px; color: var(--text-muted);" data-key="emp-desc">Si eres una
+                    empresa y buscas talento joven o quieres colaborar en proyectos de FP Dual, contacta con nuestra
+                    jefatura de estudios.</p>
+            </div>
+        </div>
     </div>
-  </div>
 
-  <div id="screen-erasmus" class="screen">
-    <div class="screen-header"><h2 style="font-family:'Syne'; color:var(--morado-corp)">Erasmus+</h2><div class="close-trigger" onclick="closeScreen('erasmus')" data-key="btn-volver">VOLVER</div></div>
-    <div class="info-card" style="margin-top:20px; border-left-color:var(--morado-corp)"><p data-key="e-desc">Proyectos de movilidad europea para alumnado y profesorado.</p></div>
-  </div>
+    <script>
+        const translations = {
+            es: {
+                "m-centro-sub": "Conoce", "m-centro-tit": "CIFP Las Indias", "m-erasmus-sub": "Información del programa", "m-erasmus-tit": "Erasmus+", "m-empresa-sub": "¿Alumnado en prácticas?", "m-empresa-tit": "Solicítalo",
+                "tit-oferta": "Oferta Educativa", "btn-cerrar": "CERRAR", "btn-volver": "VOLVER",
+                "c-imagen": "Imagen Personal", "c-imagen-1": "Técnico en Estética y Belleza", "c-imagen-2": "Técnico en Peluquería y Cosmética Capilar", "c-imagen-3": "Técnico Superior en Asesoría de Imagen Personal y Corporativa", "c-imagen-4": "Técnico Superior en Estética Integral y Bienestar", "c-imagen-5": "Técnico Superior en Estilismo y Dirección de Peluquería", "c-imagen-6": "Técnico Superior en Caracterización de Personajes",
+                "c-textil": "Textil, Confección y Piel", "c-textil-1": "Técnico en Confección y Moda", "c-textil-2": "Técnico Superior en Patronaje y Moda", "c-textil-3": "Técnico Superior en Vestuario a Medida y de Espectáculos",
+                "c-movi": "Movilidad Segura y Sostenible", "c-movi-1": "Técnico Superior en Formación para la Movilidad Segura y Sostenible",
+                "tit-donde": "Dónde estamos", "map-loc": "Santa Cruz de Tenerife", "map-islas": "38008 Tenerife, Islas Canarias",
+                "e-tit": "Internacionalización", "e-desc": "Participamos activamente en proyectos de movilidad europea...",
+                "emp-tit": "Colabora con nosotros", "emp-desc": "Si eres una empresa y buscas talento joven..."
+            },
+            en: {
+                "m-centro-sub": "About the School", "m-centro-tit": "Specialties", "m-erasmus-sub": "International", "m-erasmus-tit": "Erasmus+", "m-empresa-sub": "Partnerships", "m-empresa-tit": "Companies",
+                "tit-oferta": "Educational Offer", "btn-cerrar": "CLOSE", "btn-volver": "BACK",
+                "c-imagen": "Personal Image", "c-imagen-1": "Tech. in Aesthetics and Beauty", "c-imagen-2": "Tech. in Hairdressing", "c-imagen-3": "Higher Tech. in Image Advisory", "c-imagen-4": "Higher Tech. in Aesthetics", "c-imagen-5": "Higher Tech. in Styling", "c-imagen-6": "Higher Tech. in Characterization",
+                "c-textil": "Textile and Fashion", "c-textil-1": "Tech. in Fashion and Clothing", "c-textil-2": "Higher Tech. in Pattern Making", "c-textil-3": "Higher Tech. in Bespoke Costume",
+                "c-movi": "Sustainable Mobility", "c-movi-1": "Higher Tech. in Safe Mobility Training",
+                "tit-donde": "Where we are", "map-loc": "Santa Cruz de Tenerife", "map-islas": "38008 Tenerife, Canary Islands",
+                "e-tit": "Internationalization", "e-desc": "We actively participate in European mobility projects...",
+                "emp-tit": "Partner with us", "emp-desc": "If you are a company looking for young talent..."
+            },
+            it: {
+                "m-centro-sub": "Conosci il Centro", "m-centro-tit": "Specialità", "m-erasmus-sub": "Internazionale", "m-erasmus-tit": "Erasmus+", "m-empresa-sub": "Collaborazione", "m-empresa-tit": "Aziende",
+                "tit-oferta": "Offerta Formativa", "btn-cerrar": "CHIUDI", "btn-volver": "INDIETRO",
+                "c-imagen": "Immagine Personale", "c-imagen-1": "Tecnico di Estetica e Bellezza", "c-imagen-2": "Tecnico di Parrucchiere", "c-imagen-3": "Tecnico Superiore in Consulenza d'Immagine", "c-imagen-4": "Tecnico Superiore in Estetica Integrale", "c-imagen-5": "Tecnico Superiore in Styling", "c-imagen-6": "Tecnico Superiore in Caratterizzazione",
+                "c-textil": "Tessile e Moda", "c-textil-1": "Tecnico in Confezione e Moda", "c-textil-2": "Tecnico Superiore in Modellistica", "c-textil-3": "Tecnico Superiore in Costumi su Misura",
+                "c-movi": "Mobilità Sostenibile", "c-movi-1": "Tecnico Superiore in Formazione Mobilità Sicura",
+                "tit-donde": "Dove siamo", "map-loc": "Santa Cruz de Tenerife", "map-islas": "38008 Tenerife, Isole Canarie",
+                "e-tit": "Internazionalizzazione", "e-desc": "Partecipiamo attivamente a progetti di mobilità europea...",
+                "emp-tit": "Collabora con noi", "emp-desc": "Se sei un'azienda alla ricerca di giovani talenti..."
+            }
+        };
 
-  <div id="screen-empresa" class="screen">
-    <div class="screen-header"><h2 style="font-family:'Syne'; color:var(--verde-corp)" data-key="m-empresa-tit">Empresas</h2><div class="close-trigger" onclick="closeScreen('empresa')" data-key="btn-volver">VOLVER</div></div>
-    <div class="info-card" style="margin-top:20px; border-left-color:var(--verde-corp)"><p data-key="emp-desc">Colaboración en FP Dual y prácticas en empresa (FCT).</p></div>
-  </div>
+        function changeLanguage(lang) {
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (translations[lang][key]) { el.innerText = translations[lang][key]; }
+            });
+            document.documentElement.lang = lang;
+        }
 
-  <script>
-    const translations = {
-      es: {
-        "m-centro-sub": "Información", "m-centro-tit": "El Centro", "m-erasmus-sub": "Internacional", "m-erasmus-tit": "Erasmus+", "m-empresa-sub": "Colaboración", "m-empresa-tit": "Empresas",
-        "btn-cerrar": "CERRAR", "btn-volver": "← VOLVER", "c-sub-1": "Oferta", "c-tit-1": "Familias Profesionales", "c-sub-2": "Proyectos", "c-tit-2": "Innovación", "c-sub-3": "Entorno", "c-tit-3": "Movilidad",
-        "c-imagen": "Imagen Personal", "c-imagen-1": "Estética y Belleza", "c-imagen-3": "Asesoría de Imagen", "inno-1": "Espacio de fabricación digital aplicado a la moda y estética.",
-        "mov-t-1": "Transporte", "mov-d-1": "Líneas 906, 908 y 911 (Parada Las Indias).", "mov-t-2": "Sostenibilidad", "mov-d-2": "Parking para bicis y patinetes eléctricos disponible.",
-        "e-desc": "Proyectos de movilidad europea para alumnado y profesorado.", "emp-desc": "Colaboración en FP Dual y prácticas en empresa (FCT)."
-      },
-      en: {
-        "m-centro-sub": "Information", "m-centro-tit": "The School", "m-erasmus-sub": "International", "m-erasmus-tit": "Erasmus+", "m-empresa-sub": "Partnership", "m-empresa-tit": "Companies",
-        "btn-cerrar": "CLOSE", "btn-volver": "← BACK", "c-sub-1": "Offer", "c-tit-1": "Vocational Families", "c-sub-2": "Projects", "c-tit-2": "Innovation", "c-sub-3": "Surroundings", "c-tit-3": "Mobility",
-        "c-imagen": "Personal Image", "c-imagen-1": "Aesthetics and Beauty", "c-imagen-3": "Image Advisory", "inno-1": "Digital fabrication space applied to fashion and aesthetics.",
-        "mov-t-1": "Transport", "mov-d-1": "Bus lines 906, 908 and 911 (Las Indias Stop).", "mov-t-2": "Sustainability", "mov-d-2": "Bicycle and electric scooter parking available.",
-        "e-desc": "European mobility projects for students and staff.", "emp-desc": "Collaboration in Dual VET and internships (FCT)."
-      },
-      it: {
-        "m-centro-sub": "Informazioni", "m-centro-tit": "Il Centro", "m-erasmus-sub": "Internazionale", "m-erasmus-tit": "Erasmus+", "m-empresa-sub": "Collaborazione", "m-empresa-tit": "Aziende",
-        "btn-cerrar": "CHIUDI", "btn-volver": "← INDIETRO", "c-sub-1": "Offerta", "c-tit-1": "Famiglie Professionali", "c-sub-2": "Progetti", "c-tit-2": "Innovazione", "c-sub-3": "Ambiente", "c-tit-3": "Mobilità",
-        "c-imagen": "Immagine Personale", "c-imagen-1": "Estetica e Bellezza", "c-imagen-3": "Consulenza d'Immagine", "inno-1": "Spazio di fabbricazione digitale applicato alla moda e all'estetica.",
-        "mov-t-1": "Trasporto", "mov-d-1": "Linee 906, 908 e 911 (Fermata Las Indias).", "mov-t-2": "Sostenibilità", "mov-d-2": "Parcheggio per bici e scooter elettrici disponibile.",
-        "e-desc": "Progetti di mobilità europea per studenti e personale.", "emp-desc": "Collaborazione in FP Duale e tirocini aziendali (FCT)."
-      }
-    };
-
-    function changeLanguage(lang) {
-      document.querySelectorAll('[data-key]').forEach(el => {
-        const key = el.getAttribute('data-key');
-        if (translations[lang][key]) { el.innerText = translations[lang][key]; }
-      });
-      document.documentElement.lang = lang;
-    }
-
-    function openScreen(id) { document.getElementById('screen-' + id).classList.add('active'); document.body.style.overflow = 'hidden'; }
-    function closeScreen(id) { document.getElementById('screen-' + id).classList.remove('active'); document.body.style.overflow = 'auto'; if(id === 'centro') hideSub(); }
-    function showSub(subId) { document.getElementById('centro-menu').style.display = 'none'; document.querySelectorAll('.sub-content').forEach(el => el.classList.remove('active')); document.getElementById('sub-' + subId).classList.add('active'); }
-    function hideSub() { document.getElementById('centro-menu').style.display = 'grid'; document.querySelectorAll('.sub-content').forEach(el => el.classList.remove('active')); }
-  </script>
+        function openScreen(id) { document.getElementById('screen-' + id).classList.add('active'); document.body.style.overflow = 'hidden'; }
+        function back() { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); document.body.style.overflow = 'auto'; }
+    </script>
 </body>
+
 </html>
